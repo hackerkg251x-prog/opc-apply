@@ -113,9 +113,9 @@ nav a{position:relative;z-index:1;color:var(--ink2);padding:5px 16px;border-radi
 nav a.on{color:var(--ink)}@media (hover:hover) and (pointer:fine){nav a:hover{color:var(--ink)}}
 nav .ls{display:none}
 /* 下滑后主题开关并入胶囊 */
-nav .nt{display:flex;align-items:center;flex:none;max-width:0;opacity:0;overflow:hidden;pointer-events:none;transition:max-width var(--t3) var(--ease),opacity var(--t2) var(--ease)}
+nav .nt{display:flex;align-items:center;flex:none;max-width:0;opacity:0;overflow:hidden;pointer-events:none;transition:max-width var(--t3) cubic-bezier(.45,0,.2,1),opacity var(--t3) var(--ease)}
 nav .nt::before{content:"";flex:none;width:1px;height:16px;margin:0 6px 0 4px;background:var(--line2)}
-nav.wt .nt{max-width:170px;opacity:1;pointer-events:auto;transition-delay:0s,.12s}
+nav.wt .nt{max-width:var(--ntw,170px);opacity:1;pointer-events:auto;transition-delay:0s,.06s}
 nav .nseg{padding:0;font-size:12.5px}
 nav .nseg button{padding:5px 13px}
 nav .nseg i{top:0;bottom:0;left:0;width:50%}
@@ -617,7 +617,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1.5px solid v
       </div>
     </article>
     <figure class="vid rv" id="fxv">
-      <div class="vbox"><video playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="metadata" aria-label="《扇心·鄣吴》片头"><source src="fanxin-opening.mp4" type="video/mp4"></video>
+      <div class="vbox"><video playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="metadata" aria-label="《扇心·鄣吴》片头"><source src="fanxin-opening-v2.mp4" type="video/mp4"></video>
       <img loading="lazy" decoding="async" class="cov" src="img/fxp.jpg?v=7a14a356" alt="">
       <button class="play" type="button" aria-label="播放片头"></button></div>
       <figcaption>片头 · 0:33</figcaption>
@@ -814,7 +814,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1.5px solid v
   segs.forEach(function(sg){ sg.addEventListener("click",function(e){var b=e.target.closest("button"); if(b)setTheme(b.dataset.t);}); });
   /* 顶部开关滑出屏幕后,主题开关并入导航胶囊 */
   (function(){ var navEl=D.querySelector("nav"), nbs=[].slice.call(D.querySelectorAll("nav .nseg button"));
-    function show(on){ navEl.classList.toggle("wt",on); nbs.forEach(function(b){ if(on)b.removeAttribute("tabindex"); else b.setAttribute("tabindex","-1"); }); }
+    var ntEl=navEl.querySelector(".nt");
+    function show(on){ if(on&&ntEl) ntEl.style.setProperty("--ntw",ntEl.scrollWidth+"px"); navEl.classList.toggle("wt",on); nbs.forEach(function(b){ if(on)b.removeAttribute("tabindex"); else b.setAttribute("tabindex","-1"); }); }
     /* 12-12:手机上胶囊一开始在屏幕外,顶部开关一滑走就并入会看不到动画;改成顶部开关已离开、且胶囊已滑到屏幕上半部时再并入 */
     var cur=null, queued=false;
     function check(){ queued=false; var on=seg.getBoundingClientRect().bottom<0 && navEl.getBoundingClientRect().top<innerHeight*0.55; if(on!==cur){cur=on; show(on);} }
@@ -911,6 +912,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1.5px solid v
     fv.addEventListener("pause",function(){ fx.classList.remove("on","ld"); });
     fv.addEventListener("ended",function(){ fx.classList.remove("on"); if(!fx.classList.contains("nat")){ fv.currentTime=0; fv.load(); } });
     /* 滚出视野自动暂停;全屏播放(微信常把视频接管成全屏)时不算滚出 */
+    if("IntersectionObserver" in window){ var pio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(fv.preload!=="auto"){ fv.preload="auto"; } pio.disconnect(); } }); },{rootMargin:"600px 0px"}); pio.observe(fv); }
     var ffull=function(){ return !!(D.fullscreenElement||D.webkitFullscreenElement||fv.webkitDisplayingFullscreen); };
     if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting&&!fv.paused&&!ffull()) fv.pause(); }); },{threshold:0}).observe(fv); }
   }
@@ -1063,14 +1065,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1.5px solid v
     root.querySelectorAll(".hero-bg .fr").forEach(function(el){el.style.removeProperty("--i");});
     root.querySelectorAll(".dup,.ph .hd").forEach(function(c){c.remove();});
     var mgx=root.querySelector("#mgal"); if(mgx)mgx.innerHTML="";
-    var fxx=root.querySelector("#fxv"); if(fxx){ fxx.classList.remove("off","on","ld","nat","cue"); var fvv=fxx.querySelector("video"); if(fvv)fvv.removeAttribute("controls"); var c=fxx.querySelector("figcaption"); if(c)c.textContent="片头 · 0:33"; }
+    var fxx=root.querySelector("#fxv"); if(fxx){ fxx.classList.remove("off","on","ld","nat","cue"); var fvv=fxx.querySelector("video"); if(fvv){fvv.removeAttribute("controls"); fvv.setAttribute("preload","metadata");} var c=fxx.querySelector("figcaption"); if(c)c.textContent="片头 · 0:33"; }
     root.classList.remove("arranging"); root.querySelectorAll("figure.ph").forEach(function(f){f.removeAttribute("data-o"); f.classList.remove("act");});
     root.querySelectorAll(".track").forEach(function(t){t.style.removeProperty("--dur"); if(!t.getAttribute("style"))t.removeAttribute("style");});
     root.querySelectorAll("details[open]").forEach(function(d){d.removeAttribute("open");});
     root.querySelectorAll("nav a.on").forEach(function(a){a.classList.remove("on");});
     var p=root.querySelector("nav .pill"); if(p)p.removeAttribute("style");
     root.querySelectorAll("#theme, nav .nseg").forEach(function(s){s.classList.remove("l"); s.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.t==="dark");});});
-    var nv=root.querySelector("nav"); if(nv){nv.classList.remove("wt"); nv.querySelectorAll(".nseg button").forEach(function(b){b.setAttribute("tabindex","-1");});}
+    var nv=root.querySelector("nav"); if(nv){nv.classList.remove("wt"); var nte=nv.querySelector(".nt"); if(nte){nte.style.removeProperty("--ntw"); if(!nte.getAttribute("style"))nte.removeAttribute("style");} nv.querySelectorAll(".nseg button").forEach(function(b){b.setAttribute("tabindex","-1");});}
     var es=root.querySelector("#est"); if(es)es.textContent="";
     var eb=root.querySelector("#editbar"); if(eb)eb.classList.remove("show");
     root.querySelectorAll(".k .v[data-final]").forEach(function(v){v.textContent=v.dataset.final; v.removeAttribute("data-final");});
