@@ -180,11 +180,10 @@ main,header.hero,.kpis,footer{overflow-x:clip}
 .row.b:has(.vid) .blk :is(.t2,.txt,.en2,.tag,.tm,.step){text-shadow:0 1px 14px var(--page),0 0 2px var(--page)}
 .vid .vbox{opacity:var(--vid-op,.62);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.05) 6%,rgba(0,0,0,.2) 12%,rgba(0,0,0,.5) 19%,rgba(0,0,0,.82) 26%,#000 32%,#000 44%,rgba(0,0,0,.82) 54%,rgba(0,0,0,.5) 66%,rgba(0,0,0,.2) 79%,rgba(0,0,0,.05) 89%,transparent 97%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.08) 7%,rgba(0,0,0,.35) 15%,rgba(0,0,0,.75) 24%,#000 32%,#000 66%,rgba(0,0,0,.75) 75%,rgba(0,0,0,.35) 85%,rgba(0,0,0,.08) 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.05) 6%,rgba(0,0,0,.2) 12%,rgba(0,0,0,.5) 19%,rgba(0,0,0,.82) 26%,#000 32%,#000 44%,rgba(0,0,0,.82) 54%,rgba(0,0,0,.5) 66%,rgba(0,0,0,.2) 79%,rgba(0,0,0,.05) 89%,transparent 97%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.08) 7%,rgba(0,0,0,.35) 15%,rgba(0,0,0,.75) 24%,#000 32%,#000 66%,rgba(0,0,0,.75) 75%,rgba(0,0,0,.35) 85%,rgba(0,0,0,.08) 93%,transparent 100%);mask-composite:intersect}
 :root[data-theme="light"] .vid .vbox{--vid-op:.78}
-.vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none}
-.vid .cov{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none;transition:opacity var(--t2) var(--ease)}
-.vid.on .cov{opacity:0}
-.vid .vbox{position:relative}
-.vid.off video{cursor:default}
+/* 12-12:片头视频在手机上卡、放不了,改成关键帧叠化轮播(像 PPT 的溶解切换) */
+.vid .vbox{position:relative;aspect-ratio:16/9}
+.vid .fk{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity 1.4s cubic-bezier(.4,0,.2,1)}
+.vid .fk.on{opacity:1}
 /* 生活照拼贴:5 张按你摆的相对位置叠在一起,位置和大小都按拼贴框的百分比,随屏幕等比缩放;整组一起做远近错位 */
 .collage{grid-column:9/13;justify-self:start;align-self:start;position:relative;width:123%;aspect-ratio:422/988;margin-top:-130px;z-index:2;translate:0 var(--py,0px)}
 div.collage>figure.ph{position:absolute;left:var(--x);top:var(--y);width:var(--cw);margin:0;translate:none;transition:opacity var(--t3) var(--ease),transform var(--t3) var(--ease)}
@@ -523,7 +522,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1.5px solid v
         <li><b>合作：</b>深圳大学说唱社团 Minority、深圳大学壹帧影视协会、香蜜湖直播中心等。</li>
       </ul>
     </article>
-    <figure class="ph rv" data-speed="-0.1" style="--w:230px;--rot:2.5deg;--js:end;--dy:-20px"><img src="img/f5.jpg?v=64209d4e" alt=""></figure>
+    <figure class="ph rv" data-speed="-0.1" style="--w:230px;--rot:2.5deg;--js:end;--dy:-20px"><img src="img/f5.webp?v=f4436339" alt=""></figure>
   </div>
 
   <div class="row b">
@@ -591,11 +590,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1.5px solid v
       </div>
     </div>
     <div class="collage rv" data-speed="-0.06">
-      <figure class="ph" style="--x:2.1%;--y:0%;--cw:52.1%;--rot:1.5deg"><img src="img/f1.jpg?v=f7494a2c" alt=""></figure>
-      <figure class="ph" style="--x:22.7%;--y:24.9%;--cw:73.5%;--rot:-2deg"><img src="img/f2.jpg?v=2794b196" alt=""></figure>
-      <figure class="ph" style="--x:0%;--y:34.8%;--cw:49.3%;--rot:-13.5deg"><img src="img/f6.jpg?v=66f6056b" alt=""></figure>
-      <figure class="ph" style="--x:9.2%;--y:77.9%;--cw:68.7%;--rot:-3deg"><img src="img/f7.jpg?v=f5d2d92e" alt=""></figure>
-      <figure class="ph" style="--x:24.2%;--y:55%;--cw:75.8%;--rot:2.5deg"><img src="img/f4.jpg?v=9cfa1fc4" alt=""></figure>
+      <figure class="ph" style="--x:2.1%;--y:0%;--cw:52.1%;--rot:1.5deg"><img src="img/f1.webp?v=9d83de93" alt=""></figure>
+      <figure class="ph" style="--x:22.7%;--y:24.9%;--cw:73.5%;--rot:-2deg"><img src="img/f2.webp?v=6301320d" alt=""></figure>
+      <figure class="ph" style="--x:0%;--y:34.8%;--cw:49.3%;--rot:-13.5deg"><img src="img/f6.webp?v=1473b89d" alt=""></figure>
+      <figure class="ph" style="--x:9.2%;--y:77.9%;--cw:68.7%;--rot:-3deg"><img src="img/f7.webp?v=d31e0c9a" alt=""></figure>
+      <figure class="ph" style="--x:24.2%;--y:55%;--cw:75.8%;--rot:2.5deg"><img src="img/f4.webp?v=0f393245" alt=""></figure>
     </div>
   </div>
 
@@ -614,8 +613,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1.5px solid v
       </div>
     </article>
     <figure class="vid rv" id="fxv">
-      <div class="vbox"><video muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="none" disablepictureinpicture aria-label="《扇心·鄣吴》片头"><source src="fanxin-loop.mp4" type="video/mp4"></video>
-      <img class="cov" src="img/fxp.jpg?v=7a14a356" alt=""></div>
+      <div class="vbox" role="img" aria-label="《扇心·鄣吴》片头画面"><img class="fk on" src="img/fxp.webp?v=5f276c5a" alt=""><img class="fk" src="img/fk1.webp?v=d90d91f7" alt="" decoding="async"><img class="fk" src="img/fk2.webp?v=4fa66686" alt="" decoding="async"><img class="fk" src="img/fk3.webp?v=257fa12e" alt="" decoding="async"><img class="fk" src="img/fk4.webp?v=6ff489a9" alt="" decoding="async"><img class="fk" src="img/fk5.webp?v=ba875c54" alt="" decoding="async"><img class="fk" src="img/fk6.webp?v=960c3cf4" alt="" decoding="async"></div>
     </figure>
   </div>
 
@@ -650,9 +648,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1.5px solid v
   <article class="biz a">
     <div class="m rv" data-speed="0.05">
       <div class="reel">
-        <div class="track"><div class="tile"><img src="img/m00.jpg?v=3855284c" alt="客户交付画面"></div><div class="tile"><img src="img/m04.jpg?v=a6c0ed27" alt="客户交付画面"></div><div class="tile"><img src="img/m10.jpg?v=243f81c0" alt="客户交付画面"></div><div class="tile"><img src="img/m01.jpg?v=ae18573d" alt="客户交付画面"></div><div class="tile"><img src="img/m07.jpg?v=bf0a713e" alt="客户交付画面"></div></div>
-        <div class="track rev"><div class="tile"><img src="img/m02.jpg?v=e4faae1a" alt="客户交付画面"></div><div class="tile"><img src="img/m09.jpg?v=d2dc167b" alt="客户交付画面"></div><div class="tile"><img src="img/m05.jpg?v=1dcf7287" alt="客户交付画面"></div><div class="tile"><img src="img/m12.jpg?v=3b0e5517" alt="客户交付画面"></div></div>
-        <div class="track"><div class="tile"><img src="img/m03.jpg?v=fc2db4d4" alt="客户交付画面"></div><div class="tile"><img src="img/m11.jpg?v=57fbcf6c" alt="客户交付画面"></div><div class="tile"><img src="img/m06.jpg?v=67caa9c5" alt="客户交付画面"></div><div class="tile"><img src="img/m08.jpg?v=a87f1484" alt="客户交付画面"></div></div>
+        <div class="track"><div class="tile"><img src="img/m00.webp?v=08a44f64" alt="客户交付画面"></div><div class="tile"><img src="img/m04.webp?v=eca09cab" alt="客户交付画面"></div><div class="tile"><img src="img/m10.webp?v=bf65a388" alt="客户交付画面"></div><div class="tile"><img src="img/m01.webp?v=a62dcb6c" alt="客户交付画面"></div><div class="tile"><img src="img/m07.webp?v=c0728bc1" alt="客户交付画面"></div></div>
+        <div class="track rev"><div class="tile"><img src="img/m02.webp?v=8c12d63e" alt="客户交付画面"></div><div class="tile"><img src="img/m09.webp?v=1443b33b" alt="客户交付画面"></div><div class="tile"><img src="img/m05.webp?v=48629d07" alt="客户交付画面"></div><div class="tile"><img src="img/m12.webp?v=b6ac68ae" alt="客户交付画面"></div></div>
+        <div class="track"><div class="tile"><img src="img/m03.webp?v=2d4637ec" alt="客户交付画面"></div><div class="tile"><img src="img/m11.webp?v=a702c544" alt="客户交付画面"></div><div class="tile"><img src="img/m06.webp?v=0091215a" alt="客户交付画面"></div><div class="tile"><img src="img/m08.webp?v=8910253f" alt="客户交付画面"></div></div>
       </div>
     </div>
     <div class="tx rv">
@@ -705,9 +703,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1.5px solid v
 
   <article class="biz a">
     <div class="m rv" data-speed="0.05"><div class="works"><div class="track">
-      <a href="https://www.bilibili.com/video/BV1KWnM6HEWS/" target="_blank" rel="noopener" title="额度用完之后"><img src="img/w1.jpg?v=d4742ae1" alt="《额度用完之后》封面"></a>
-      <a href="https://www.bilibili.com/video/BV1Ngsm6uEFj/" target="_blank" rel="noopener" title="大水理论的创始人，其实是孔子？"><img src="img/w2.jpg?v=3c0aa0ad" alt="《大水理论》封面"></a>
-      <a href="https://www.xiaohongshu.com/discovery/item/6ad0ad8e0000000018039fc5?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABi4az28nR1HeomDDy8hLkazYrdpCdfo_gTt5lZcIVtQA=&amp;xsec_source=pc_share" target="_blank" rel="noopener" title="面试官让我用一句话介绍自己"><img src="img/w3.jpg?v=99d4b495" alt="自我介绍动画封面"></a>
+      <a href="https://www.bilibili.com/video/BV1KWnM6HEWS/" target="_blank" rel="noopener" title="额度用完之后"><img src="img/w1.webp?v=756d8bb0" alt="《额度用完之后》封面"></a>
+      <a href="https://www.bilibili.com/video/BV1Ngsm6uEFj/" target="_blank" rel="noopener" title="大水理论的创始人，其实是孔子？"><img src="img/w2.webp?v=4b3b1a44" alt="《大水理论》封面"></a>
+      <a href="https://www.xiaohongshu.com/discovery/item/6ad0ad8e0000000018039fc5?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABi4az28nR1HeomDDy8hLkazYrdpCdfo_gTt5lZcIVtQA=&amp;xsec_source=pc_share" target="_blank" rel="noopener" title="面试官让我用一句话介绍自己"><img src="img/w3.webp?v=6551b452" alt="自我介绍动画封面"></a>
     </div></div></div>
     <div class="tx rv">
       <p class="tag">内容</p>
@@ -892,21 +890,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1.5px solid v
     if(!left)go(); else imgs.forEach(function(im){ if(im.complete)one(); else{ im.addEventListener("load",one); im.addEventListener("error",one);} });
   }
 
-  /* 扇心片头(12-12 改):不要播放交互,进入视野附近就无声循环播放,离开就暂停;开始播之前一直显示封面;视频文件不在(只发网页时)就只留封面 */
+  /* 扇心片头(12-12 改):视频在手机微信里卡、放不了,改成 7 张关键帧叠化轮播;每张停 4 秒,新的一张在上面 1.4 秒淡入,淡入完再撤下旧的;滑出视野或切到后台就停;还没下载好的那张先跳过 */
   var fx=D.getElementById("fxv");
-  if(fx){ var fv=fx.querySelector("video"), fsrc=fv.querySelector("source");
-    var fbad=function(){ if(fx.classList.contains("off"))return; fx.classList.add("off"); };
-    fsrc.addEventListener("error",fbad); fv.addEventListener("error",fbad);
-    fv.muted=true; fv.defaultMuted=true;
-    fv.addEventListener("playing",function(){ fx.classList.add("on"); });
-    var want=false;
-    var fplay=function(){ if(!want||fx.classList.contains("off"))return; if(fv.preload!=="auto")fv.preload="auto"; var p=fv.play(); if(p&&p.catch)p.catch(function(){}); };
-    if(reduce){ /* 系统设置了减少动态效果:只显示封面 */ }
-    else if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ want=e.isIntersecting; if(want)fplay(); else if(!fv.paused)fv.pause(); }); },{rootMargin:"300px 0px"}).observe(fv); }
-    else { want=true; fplay(); }
-    /* 微信里自动播放要等它的接口就绪;有的浏览器要等用户第一次碰屏幕 */
-    D.addEventListener("WeixinJSBridgeReady",fplay,false);
-    var ft=function(){ fplay(); }; addEventListener("touchstart",ft,{passive:true}); fv.addEventListener("playing",function(){ removeEventListener("touchstart",ft); });
+  if(fx&&!reduce){ var fks=[].slice.call(fx.querySelectorAll(".fk")), fi=0, ftm=null, fvis=false;
+    var fnext=function(){ var n=fi, k; for(k=1;k<fks.length;k++){ var c=(fi+k)%fks.length, im=fks[c]; if(im.complete&&im.naturalWidth){ n=c; break; } } if(n===fi)return;
+      var old=fks[fi]; fks.forEach(function(x){ x.style.zIndex=""; }); old.style.zIndex=1; fks[n].style.zIndex=2; fks[n].classList.add("on"); fi=n;
+      setTimeout(function(){ if(old!==fks[fi]){ old.classList.remove("on"); old.style.zIndex=""; } },1500); };
+    var frun=function(){ var go=fvis&&!D.hidden; if(go&&!ftm)ftm=setInterval(fnext,4000); else if(!go&&ftm){ clearInterval(ftm); ftm=null; } };
+    if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ fvis=e.isIntersecting; frun(); }); }).observe(fx); } else { fvis=true; frun(); }
+    D.addEventListener("visibilitychange",frun);
   }
 
   /* 生活照:电脑上是实习经历右侧的拼贴;手机上拼贴隐藏,页面最底部(页脚上方)换成一排小图,上下错落 */
@@ -1055,7 +1047,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1.5px solid v
     root.querySelectorAll(".dup,.ph .hd").forEach(function(c){c.remove();});
     root.querySelectorAll(".track").forEach(function(t){ t.classList.remove("go"); t.style.removeProperty("--dur"); if(!t.getAttribute("style"))t.removeAttribute("style"); });
     var mgx=root.querySelector("#mgal"); if(mgx)mgx.innerHTML="";
-    var fxx=root.querySelector("#fxv"); if(fxx){ fxx.classList.remove("off","on","ld","nat","cue"); var fvv=fxx.querySelector("video"); if(fvv){fvv.removeAttribute("controls"); fvv.setAttribute("preload","none");} }
+    var fxx=root.querySelector("#fxv"); if(fxx){ fxx.querySelectorAll(".fk").forEach(function(x,i){ x.classList.toggle("on",i===0); x.removeAttribute("style"); }); }
     root.classList.remove("arranging"); root.querySelectorAll("figure.ph").forEach(function(f){f.removeAttribute("data-o"); f.classList.remove("act");});
     root.querySelectorAll(".track").forEach(function(t){t.style.removeProperty("--dur"); if(!t.getAttribute("style"))t.removeAttribute("style");});
     root.querySelectorAll("details[open]").forEach(function(d){d.removeAttribute("open");});
