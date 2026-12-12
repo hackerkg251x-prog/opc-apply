@@ -908,7 +908,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1.5px solid v
     /* 顺序:横 竖 横 竖 横(f2 f1 f4 f6 f7);错落高低和倾斜 */
     [[1,26,-3],[0,96,2.5],[4,0,-1.5],[2,108,3],[3,38,-2.5]].forEach(function(o){ var im=ims[o[0]]; if(!im)return;
       var f=D.createElement("figure"); f.className="mp"; f.style.marginTop=o[1]+"px"; f.style.rotate=o[2]+"deg";
-      var c=D.createElement("img"); c.src=im.src; c.alt=""; f.appendChild(c); row.appendChild(f); });
+      var c=D.createElement("img"); c.src=im.getAttribute("src"); c.alt=""; var pp=im.parentElement; if(pp&&pp.tagName==="PICTURE"){ /* 12-12:线上版图片带 AVIF,手机条也照抄 picture,免得再下载一份 WebP */ var pc=D.createElement("picture"); pp.querySelectorAll("source").forEach(function(sc){ pc.appendChild(sc.cloneNode(false)); }); pc.appendChild(c); f.appendChild(pc); } else f.appendChild(c); row.appendChild(f); });
     mg.appendChild(row); strip=row;
     /* 横向滑动:手指直接滑;鼠标可以按住拖;一开始停在中间,两边都露出一截 */
     requestAnimationFrame(function(){ mg.scrollLeft=(mg.scrollWidth-mg.clientWidth)/2; });
